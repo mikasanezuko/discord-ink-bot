@@ -37,7 +37,7 @@ except ImportError:
 class KeepAliveHandler(BaseHTTPRequestHandler):
     """HTTP request handler supporting both GET and HEAD pings for Render & UptimeRobot."""
 
-    def do_HEAD(self):
+    def do_GET(self):
         self.send_response(200)
         self.send_header("Content-type", "text/html; charset=utf-8")
         self.end_headers()
