@@ -2643,7 +2643,7 @@ db = CloudDatabaseManager()
 # ==============================================================================
 
 class KeepAliveHandler(http.server.BaseHTTPRequestHandler):
-    def do_GET(self):
+    def do_HEAD(self):
         payload = {
             "status": "online",
             "storage": "PostgreSQL Cloud" if db.use_postgres else "SQLite Fallback",
